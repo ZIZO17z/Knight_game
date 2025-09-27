@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://ba2s1wnwslko"]
+
+[ext_resource type="Texture2D" uid="uid://cuhy4ifonspo" path="res://assets/sprites/fruit.png" id="1_4b3k7"]
+[ext_resource type="Script" uid="uid://b2baa88u0bjj2" path="res://scripts/fruits.gd" id="1_su2pj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su2pj"]
+atlas = ExtResource("1_4b3k7")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iuj4e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_su2pj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4b3k7"]
+radius = 5.3851647
+
+[node name="fruits_red" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_su2pj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iuj4e")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_4b3k7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
